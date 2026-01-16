@@ -1,0 +1,23 @@
+{
+  "projectName": "image-uploader",
+  "mode": "file-router",
+  "typescript": true,
+  "tailwind": true,
+  "packageManager": "bun",
+  "addOnOptions": {
+    "prisma": {
+      "database": "sqlite"
+    }
+  },
+  "git": true,
+  "version": 1,
+  "framework": "react-cra",
+  "chosenAddOns": [
+    "nitro",
+    "start",
+    "prisma",
+    "form",
+    "shadcn",
+    "tanstack-query"
+  ]
+}
