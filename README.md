@@ -1,12 +1,21 @@
-Welcome to your new TanStack app! 
+# Image Uploader
 
-# Getting Started
+A modern image upload application built with TanStack React Router, featuring both local storage and Cloudinary integration.
+
+## Features
+
+- **Dual Upload Options**: Local file storage with Sharp compression and Cloudinary cloud storage
+- **Form Management**: Built with @tanstack/react-form for robust form handling
+- **Image Processing**: Automatic WebP conversion and compression using Sharp
+- **Modern Stack**: React, TypeScript, TanStack Router, and Tailwind CSS
+
+## Getting Started
 
 To run this application:
 
 ```bash
-bun install
-bun --bun run dev
+npm install
+npm run dev
 ```
 
 # Building For Production
@@ -14,7 +23,7 @@ bun --bun run dev
 To build this application for production:
 
 ```bash
-bun --bun run build
+npm run build
 ```
 
 ## Testing
@@ -22,14 +31,46 @@ bun --bun run build
 This project uses [Vitest](https://vitest.dev/) for testing. You can run the tests with:
 
 ```bash
-bun --bun run test
+npm run test
 ```
+
+## Upload Endpoints
+
+### Local Upload (`/api/upload`)
+- Processes images locally using Sharp
+- Converts to WebP format with 80% quality compression
+- Stores files in `public/uploads/` directory
+
+### Cloudinary Upload (`/api/posts/cloudinary`)
+- Uploads images directly to Cloudinary
+- Automatic WebP conversion and optimization
+- Returns secure Cloudinary URLs
+
+## Environment Variables
+
+For Cloudinary integration, add these to your `.env.local`:
+
+```env
+CLOUDINARY_CLOUD_NAME=your_cloud_name
+CLOUDINARY_API_KEY=your_api_key
+CLOUDINARY_API_SECRET=your_api_secret
+```
+
+## Components
+
+### PostForm (`/src/components/PostForm.tsx`)
+- Handles local image uploads
+- Uses @tanstack/react-form for form management
+- Purple gradient styling
+
+### CloudinaryPostForm (`/src/components/CloudinaryPostForm.tsx`)
+- Handles Cloudinary image uploads
+- Same form structure as PostForm
+- Blue gradient styling for differentiation
 
 ## Styling
 
 This project uses [Tailwind CSS](https://tailwindcss.com/) for styling.
-
-
 
 ## Shadcn
 
@@ -289,6 +330,17 @@ We use the `Derived` class to create a new store that is derived from another st
 Once we've created the derived store we can use it in the `App` component just like we would any other store using the `useStore` hook.
 
 You can find out everything you need to know on how to use TanStack Store in the [TanStack Store documentation](https://tanstack.com/store/latest).
+
+# Dependencies
+
+Key dependencies used in this project:
+
+- **@tanstack/react-router**: File-based routing
+- **@tanstack/react-form**: Form state management
+- **sharp**: Image processing and compression
+- **cloudinary**: Cloud image storage
+- **zod**: Schema validation
+- **tailwindcss**: Utility-first CSS framework
 
 # Demo files
 
