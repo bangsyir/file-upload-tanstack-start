@@ -1,6 +1,7 @@
 import { createFileRoute } from '@tanstack/react-router'
-import { getPosts } from '@/lib/posts'
+import { getPosts, deletePost } from '@/lib/posts'
 import { PostForm } from '@/components/PostForm'
+import { useState } from 'react'
 
 export const Route = createFileRoute('/posts')({
   component: PostsPage,
@@ -9,6 +10,24 @@ export const Route = createFileRoute('/posts')({
 
 function PostsPage() {
   const posts = Route.useLoaderData()
+  const [isDeleting, setIsDeleting] = useState<number | null>(null)
+
+  const handleDelete = async (postId: number) => {
+    if (!confirm('Are you sure you want to delete this post and all its images?')) {
+      return
+    }
+
+    try {
+      setIsDeleting(postId)
+      await deletePost({ data: { id: postId } })
+      window.location.reload()
+    } catch (error) {
+      console.error('Failed to delete post:', error)
+      alert('Failed to delete post')
+    } finally {
+      setIsDeleting(null)
+    }
+  }
 
   return (
     <div
@@ -66,9 +85,18 @@ function PostsPage() {
                   borderColor: 'rgba(93, 103, 227, 0.3)',
                 }}
               >
-                <h3 className="text-xl font-bold mb-2 text-white">
-                  {post.title}
-                </h3>
+                <div className="flex items-center justify-between">
+                  <h3 className="text-xl font-bold mb-2 text-white">
+                    {post.title}
+                  </h3>
+                  <button
+                    onClick={() => handleDelete(post.id)}
+                    disabled={isDeleting === post.id}
+                    className="px-3 py-1 bg-red-600 hover:bg-red-700 disabled:bg-red-800 text-white text-sm rounded-lg transition-colors"
+                  >
+                    {isDeleting === post.id ? 'Deleting...' : 'Delete'}
+                  </button>
+                </div>
                 <p className="text-xs text-indigo-300/70 mb-4">
                   {new Date(post.createdAt).toLocaleString()} • #{post.id}
                 </p>
